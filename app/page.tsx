@@ -1,65 +1,164 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <section className="homepage">
+
+      {/* ================= WHAT ARE VOCs ================= */}
+
+      <h2 className="section-heading">
+        What Are Volatile Organic Compounds (VOCs)?
+      </h2>
+
+      <p className="intro-text">
+        VOCs are airborne chemical compounds released from fuels,
+        construction materials, furnishings and household products.
+      </p>
+
+      <p className="intro-text">
+        In urban Indian homes, they accumulate through outdoor infiltration
+        and interior material emissions — creating layered exposure.
+      </p>
+
+      <hr style={{ border: "none", borderTop: "1px solid #d6c6b8", margin: "60px 0" }} />
+
+      {/* ================= WHO IT AFFECTS ================= */}
+
+      <h2 className="section-heading">
+        Who Do VOCs Affect The Most?
+      </h2>
+
+      <div className="voc-grid" style={{ marginTop: "40px" }}>
+
+        <div className="voc-card">
+          <h3>👶 Newborns</h3>
+          <p>
+            Developing lungs and immune systems are highly sensitive
+            to chemical exposure.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="voc-card">
+          <h3>🤰 Pregnant Women</h3>
+          <p>
+            Indoor air quality directly influences maternal and fetal health.
+          </p>
         </div>
-      </main>
-    </div>
+
+        <div className="voc-card">
+          <h3>🧒 Young Children</h3>
+          <p>
+            Higher breathing rates increase exposure relative to body weight.
+          </p>
+        </div>
+
+        <div className="voc-card">
+          <h3>👵 Elderly</h3>
+          <p>
+            Reduced detoxification capacity increases long-term vulnerability.
+          </p>
+        </div>
+
+        <div className="voc-card">
+          <h3>🫁 Asthma Patients</h3>
+          <p>
+            VOCs can trigger airway inflammation and breathing difficulty.
+          </p>
+        </div>
+
+        <div className="voc-card">
+          <h3>🌿 Autoimmune Conditions</h3>
+          <p>
+            Chronic low-level exposure may exacerbate systemic sensitivities.
+          </p>
+        </div>
+
+        <div className="voc-card">
+          <h3>🌸 Allergy & Sensitivity Groups</h3>
+          <p>
+            Fragrances and synthetic emissions can intensify reactions.
+          </p>
+        </div>
+
+        <div className="voc-card">
+          <h3>🐾 Pets</h3>
+          <p>
+            Smaller body mass and proximity to floors increase exposure risk.
+          </p>
+        </div>
+
+      </div>
+
+      <hr style={{ border: "none", borderTop: "1px solid #d6c6b8", margin: "80px 0" }} />
+
+      {/* ================= TOP 12 SOURCES ================= */}
+
+      <h2 className="section-heading">
+        Top 12 Sources of VOCs in Urban India
+      </h2>
+
+      <div className="voc-grid" style={{ marginTop: "50px" }}>
+
+        <div className="voc-card">
+          <h3>Outdoor Traffic & Construction (35–50%)</h3>
+          <p>Diesel exhaust, metro construction and asphalt work infiltrate homes through ventilation.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Engineered Wood (25–30%)</h3>
+          <p>Plywood, MDF and particle board release formaldehyde over time.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Piped Gas Cooking (15–20%)</h3>
+          <p>Combustion produces formaldehyde and nitrogen-based byproducts.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Synthetic Mattresses (15–25%)</h3>
+          <p>Polyurethane and memory foam emit residual manufacturing compounds.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Upholstered Furniture (10–20%)</h3>
+          <p>Foam cores and adhesives release emissions during early life-cycle phases.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Mosquito Coils & Incense (Up to 50%)</h3>
+          <p>Combustion-based products create short but intense indoor VOC spikes.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Cleaning Products (15–20%)</h3>
+          <p>Fragranced cleaners release terpenes that react to form secondary pollutants.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Fresh Paints (30–40% New Homes)</h3>
+          <p>Solvent-based coatings elevate emissions during curing periods.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Synthetic Fabrics (&lt;10%)</h3>
+          <p>Treated textiles and polyester materials emit low-level formaldehyde.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Personal Care Products (&lt;10%)</h3>
+          <p>Perfumes and sprays create localized short-term exposure.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Adhesives & Sealants (10–20%)</h3>
+          <p>Installation glues release VOCs during curing and aging.</p>
+        </div>
+
+        <div className="voc-card">
+          <h3>Interior Polishes & Finishes (10–25%)</h3>
+          <p>Wood coatings and varnishes emit solvents during application and drying.</p>
+        </div>
+
+      </div>
+
+    </section>
   );
 }

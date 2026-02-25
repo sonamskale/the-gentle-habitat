@@ -1,26 +1,200 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --clay: #C77F4F;
+  --stone: #F5F1EA;
+  --divider: #d6c6b8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-image: url("/wallpaper.png");
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: #1a1a1a;
+}
+
+/* ================= HEADER ================= */
+
+.site-header {
+  width: 100%;
+  background: rgba(245, 241, 234, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ================= BRAND ================= */
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-family: var(--font-trajan);
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* ================= NAVIGATION ================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-links a,
+.dropdown-label {
+  font-family: var(--font-trajan);
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+}
+
+.nav-links a:hover,
+.dropdown-label:hover {
+  color: var(--clay);
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(245, 241, 234, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--divider);
+  min-width: 220px;
+  padding: 10px 0;
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-family: var(--font-trajan);
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background: #eee6db;
+}
+
+/* ================= CONTENT ================= */
+
+.homepage {
+  background: rgba(245, 241, 234, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 80px;
+}
+
+.section-heading {
+  font-family: var(--font-trajan);
+  font-size: 26px;
+  letter-spacing: 1.5px;
+  margin-bottom: 30px;
+}
+
+.intro-text {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* ================= CARDS ================= */
+
+.voc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px;
+}
+
+.voc-card {
+  background: rgba(255, 255, 255, 0.2); /* 80% transparent */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 28px;
+  border: 1px solid var(--divider);
+  transition: all 0.2s ease;
+}
+
+.voc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--clay);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .header-inner {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 30px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .dropdown-content {
+    position: static;
+    border: none;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .homepage {
+    max-width: 100%;
+    margin: 20px;
+    padding: 30px;
+  }
 }
